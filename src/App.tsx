@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import SalesPage, { SalesVariant } from './SalesPage';
+import SalesPageV2 from './SalesPageV2';
 import GenyOptionsAcademyES from '../geny_options_academy_es';
 import ThankYouPage from './ThankYouPage';
 
@@ -122,7 +123,7 @@ export const App: React.FC = () => {
       document.title = '¡Compra Exitosa! · Seminario de Opciones | Ingresarios';
       robotsMeta.content = 'noindex, nofollow, noarchive, nosnippet';
     } else if (salesVariant === 'v2') {
-      document.title = 'Ya sabes qué es un Call y un Put… da el salto | Seminario de Opciones · Ingresarios';
+      document.title = 'Seminario de Opciones Financieras · Laboratorio Cuantitativo | Ingresarios';
       robotsMeta.content = 'noindex, nofollow';
     } else if (salesVariant === 'default') {
       document.title = 'Seminario de Opciones | Ingresarios';
@@ -139,6 +140,10 @@ export const App: React.FC = () => {
 
   if (currentRoute === 'thank-you') {
     return <ThankYouPage />;
+  }
+
+  if (salesVariant === 'v2') {
+    return <SalesPageV2 />;
   }
 
   return <SalesPage variant={salesVariant} />;

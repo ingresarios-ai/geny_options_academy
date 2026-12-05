@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import './sales.css';
 import { TradingOptionsHeroBg } from './HeroFx';
+import WhatsAppSupportBubble, { WHATSAPP_OFFICIAL_BASE } from './WhatsAppSupportBubble';
 
 export type SalesVariant = 'default' | 'v1' | 'v2';
 
@@ -8,16 +9,14 @@ export interface SalesPageProps {
   variant?: SalesVariant;
 }
 
-const WHATSAPP_PHONE = '573009121234';
-
 const WHATSAPP_ZERO_URL =
-  `https://api.whatsapp.com/send?phone=${WHATSAPP_PHONE}&text=` +
+  `${WHATSAPP_OFFICIAL_BASE}?text=` +
   encodeURIComponent(
     'Hola equipo de Ingresarios, estoy comenzando desde cero en opciones financieras y me gustaría orientación sobre la ruta de aprendizaje más adecuada para mi nivel.'
   );
 
 const WHATSAPP_TRIBU_URL =
-  `https://api.whatsapp.com/send?phone=${WHATSAPP_PHONE}&text=` +
+  `${WHATSAPP_OFFICIAL_BASE}?text=` +
   encodeURIComponent(
     'Hola equipo de Ingresarios, ya soy miembro de la Tribu y quiero consultar antes de inscribirme al Seminario de Opciones Financieras.'
   );
@@ -30,9 +29,9 @@ const OFFER = {
   price: 27,
   nextPrice: 47,
   /** Texto de la fecha tal como se lee en la página, ej. "domingo 9 de noviembre" */
-  deadlineLabel: '30 de noviembre',
+  deadlineLabel: '31 de diciembre',
   /** Día en que sube el precio */
-  raiseLabel: '1 de diciembre',
+  raiseLabel: '1 de enero',
   /** Fecha real de cierre (ISO, hora Colombia). Si es null, no se muestra contador. */
   deadlineISO: null as string | null, // ej. '2026-11-09T23:59:00-05:00'
   /** URL del checkout (Whop, Hotmart, Stripe, etc.) */
@@ -1558,6 +1557,8 @@ export const SalesPage: React.FC<SalesPageProps> = ({ variant = 'v1' }) => {
           </a>
         </div>
       </div>
+
+      <WhatsAppSupportBubble liftForSticky={stickyOn} />
     </div>
   );
 };

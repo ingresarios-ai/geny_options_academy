@@ -1,104 +1,65 @@
 /* ── Estilos de la Página de Gracias / Compra Exitosa (/graciascompra) ── */
 
 .ty-root {
-  min-height: 100vh;
-  background-color: #06080B;
-  color: #EDEFEF;
+  min-height: 100dvh;
+  background-color: #06080b;
+  color: #edefef;
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
   position: relative;
-  overflow-x: hidden;
+  overflow-x: clip;
   display: flex;
   flex-direction: column;
 }
 
-/* Fondo ambiental sutil */
 .ty-ambient-glow {
   position: absolute;
   top: -120px;
   left: 50%;
   transform: translateX(-50%);
-  width: 900px;
+  width: min(920px, 100vw);
   height: 520px;
-  background: radial-gradient(circle, rgba(214, 168, 78, 0.12) 0%, rgba(16, 185, 129, 0.06) 40%, transparent 70%);
+  background: radial-gradient(
+    circle,
+    rgba(37, 211, 102, 0.12) 0%,
+    rgba(214, 168, 78, 0.08) 42%,
+    transparent 72%
+  );
   pointer-events: none;
   z-index: 0;
-  filter: blur(40px);
+  filter: blur(44px);
 }
 
 .ty-wrap {
   width: 100%;
-  max-width: 920px;
+  max-width: 780px;
   margin: 0 auto;
   padding: 0 24px;
   position: relative;
   z-index: 1;
 }
 
-/* Header */
-.ty-header {
-  padding: 32px 0 24px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-}
-
-.ty-header-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 16px;
-}
-
-.ty-brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  text-decoration: none;
-}
-
-.ty-brand-logo {
-  font-size: 19px;
-  font-weight: 900;
-  letter-spacing: 0.14em;
-  color: #EDEFEF;
-}
-
-.ty-brand-badge {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #D6A84E;
-  background: rgba(214, 168, 78, 0.12);
-  border: 1px solid rgba(214, 168, 78, 0.3);
-  padding: 3px 10px;
-  border-radius: 999px;
-}
-
-.ty-back-link {
-  font-size: 13px;
-  color: #AEB5C0;
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  transition: color 0.2s ease;
-}
-
-.ty-back-link:hover {
-  color: #D6A84E;
-}
-
-/* Contenido Principal */
 .ty-main {
   flex: 1;
-  padding: 72px 0 80px;
+  padding: 56px 0 72px;
 }
 
-/* Hero de confirmación */
+/* ── Hero de confirmación ── */
 .ty-hero {
   text-align: center;
-  max-width: 740px;
-  margin: 0 auto 48px;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.ty-logo-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 28px;
+}
+
+.ty-logo-wrap img {
+  display: block;
+  height: 36px;
+  width: auto;
 }
 
 .ty-status-pill {
@@ -109,338 +70,366 @@
   border-radius: 999px;
   background: rgba(16, 185, 129, 0.12);
   border: 1px solid rgba(16, 185, 129, 0.35);
-  color: #34D399;
+  color: #34d399;
   font-family: 'IBM Plex Mono', monospace;
   font-size: 12px;
   font-weight: 500;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
-  margin-bottom: 24px;
+  margin-bottom: 22px;
 }
 
 .ty-status-dot {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #34D399;
-  box-shadow: 0 0 10px #34D399;
+  background: #34d399;
+  box-shadow: 0 0 10px #34d399;
+  flex-shrink: 0;
 }
 
 .ty-check-icon-wrap {
-  width: 84px;
-  height: 84px;
-  margin: 0 auto 24px;
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 22px;
   border-radius: 50%;
-  background: linear-gradient(135deg, rgba(16, 185, 129, 0.25) 0%, rgba(214, 168, 78, 0.15) 100%);
-  border: 1px solid rgba(16, 185, 129, 0.4);
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.24) 0%, rgba(214, 168, 78, 0.14) 100%);
+  border: 1px solid rgba(16, 185, 129, 0.42);
   display: flex;
   align-items: center;
   justify-content: center;
-  position: relative;
-  box-shadow: 0 0 35px rgba(16, 185, 129, 0.25);
+  box-shadow: 0 0 34px rgba(16, 185, 129, 0.22);
 }
 
 .ty-check-icon {
-  width: 44px;
-  height: 44px;
-  color: #34D399;
+  width: 40px;
+  height: 40px;
+  color: #34d399;
 }
 
 .ty-title {
   font-family: 'Fraunces', Georgia, serif;
-  font-size: clamp(32px, 5vw, 46px);
+  font-size: clamp(30px, 4.8vw, 44px);
   font-weight: 500;
   line-height: 1.15;
-  color: #EDEFEF;
+  color: #edefef;
   margin: 0 0 16px;
   letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
 .ty-title em {
   font-style: italic;
-  color: #D6A84E;
+  color: #d6a84e;
   font-weight: 400;
 }
 
 .ty-lead {
-  font-size: clamp(16px, 2.2vw, 19px);
-  line-height: 1.6;
-  color: #AEB5C0;
+  font-size: clamp(16px, 2.1vw, 18.5px);
+  line-height: 1.62;
+  color: #b4bcc8;
+  margin: 0;
+  text-wrap: pretty;
+}
+
+/* ── Separador estructural ── */
+.ty-divider {
+  border: 0;
+  height: 1px;
+  margin: 40px 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.12) 20%,
+    rgba(214, 168, 78, 0.34) 50%,
+    rgba(255, 255, 255, 0.12) 80%,
+    transparent 100%
+  );
+}
+
+/* ── Pila secuencial de los 3 pasos ── */
+.ty-steps-stack {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.ty-step-item {
+  background: linear-gradient(180deg, rgba(18, 23, 31, 0.92) 0%, rgba(11, 14, 20, 0.96) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 18px;
+  padding: 28px 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow:
+    0 20px 44px -22px rgba(0, 0, 0, 0.8),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.ty-step-item--primary {
+  background: linear-gradient(
+    165deg,
+    rgba(37, 211, 102, 0.12) 0%,
+    rgba(15, 22, 28, 0.96) 55%,
+    rgba(11, 15, 20, 0.98) 100%
+  );
+  border-color: rgba(37, 211, 102, 0.45);
+  box-shadow:
+    0 24px 52px -20px rgba(0, 0, 0, 0.85),
+    0 0 36px -14px rgba(37, 211, 102, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.ty-step-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.ty-step-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #d6a84e;
+  background: rgba(214, 168, 78, 0.11);
+  border: 1px solid rgba(214, 168, 78, 0.28);
+  padding: 4px 11px;
+  border-radius: 999px;
+}
+
+.ty-step-tag--urgent {
+  color: #4ade80;
+  background: rgba(37, 211, 102, 0.13);
+  border-color: rgba(37, 211, 102, 0.4);
+}
+
+.ty-step-heading {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(23px, 3.2vw, 28px);
+  font-weight: 500;
+  line-height: 1.2;
+  color: #ffffff;
   margin: 0;
 }
 
-/* Banner de Alerta de Correo */
-.ty-email-alert {
-  background: linear-gradient(180deg, rgba(214, 168, 78, 0.09) 0%, rgba(14, 18, 24, 0.95) 100%);
-  border: 1px solid rgba(214, 168, 78, 0.32);
-  border-radius: 18px;
-  padding: 28px 32px;
-  margin-bottom: 40px;
-  position: relative;
-  box-shadow: 0 12px 36px -10px rgba(0, 0, 0, 0.6);
+.ty-step-text {
+  font-size: 16px;
+  line-height: 1.65;
+  color: #b4bcc8;
+  margin: 0;
+  text-wrap: pretty;
 }
 
-.ty-email-alert-header {
-  display: flex;
+.ty-step-text strong {
+  color: #edefef;
+  font-weight: 600;
+}
+
+.ty-step-action {
+  padding-top: 4px;
+}
+
+/* ── Sistema de botones accesibles ── */
+.ty-btn {
+  display: inline-flex;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 12px;
+  justify-content: center;
+  gap: 10px;
+  min-block-size: 50px;
+  padding: 14px 26px;
+  border-radius: 12px;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: 15.5px;
+  font-weight: 700;
+  text-decoration: none;
+  scale: 1;
+  transition:
+    background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    scale 140ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.ty-email-alert-icon {
-  width: 26px;
-  height: 26px;
-  color: #D6A84E;
+.ty-btn:active {
+  scale: 0.98;
+}
+
+.ty-btn:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+.ty-btn-icon {
+  width: 20px;
+  height: 20px;
   flex-shrink: 0;
 }
 
-.ty-email-alert-title {
-  font-family: 'Fraunces', Georgia, serif;
-  font-size: 22px;
-  color: #EDEFEF;
-  font-weight: 600;
-  margin: 0;
+.ty-btn-icon--wa {
+  color: #25d366;
 }
 
-.ty-email-alert-body {
-  font-size: 15.5px;
-  line-height: 1.65;
-  color: #AEB5C0;
+.ty-btn-arrow {
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.ty-email-alert-body p {
-  margin: 0 0 12px;
+.ty-btn:hover .ty-btn-arrow {
+  transform: translateX(3px);
 }
 
-.ty-email-alert-body p:last-child {
-  margin-bottom: 0;
+.ty-btn--whatsapp {
+  background-color: #25d366;
+  color: #05190d;
+  box-shadow: 0 10px 26px -6px rgba(37, 211, 102, 0.45);
 }
 
-.ty-highlight {
-  color: #EDEFEF;
-  font-weight: 600;
+.ty-btn--whatsapp:hover {
+  background-color: #2ee370;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px -6px rgba(37, 211, 102, 0.6);
 }
 
+.ty-btn--gold {
+  background-color: #d6a84e;
+  color: #110d05;
+  box-shadow: 0 10px 26px -8px rgba(214, 168, 78, 0.42);
+}
+
+.ty-btn--gold:hover {
+  background-color: #e6ba63;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px -8px rgba(214, 168, 78, 0.58);
+}
+
+.ty-btn--outline {
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #edefef;
+}
+
+.ty-btn--outline:hover {
+  background-color: rgba(37, 211, 102, 0.1);
+  border-color: rgba(37, 211, 102, 0.48);
+  transform: translateY(-2px);
+}
+
+/* ── Tip de correo en Paso 3 ── */
 .ty-email-alert-tip {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
-  margin-top: 16px;
-  padding: 12px 16px;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  font-size: 13.5px;
-  color: #D6A84E;
+  gap: 11px;
+  margin-top: 4px;
+  padding: 13px 16px;
+  border-radius: 11px;
+  background: rgba(214, 168, 78, 0.08);
+  border: 1px solid rgba(214, 168, 78, 0.25);
+  font-size: 14px;
+  line-height: 1.55;
+  color: #e6c57a;
+}
+
+.ty-email-alert-tip strong {
+  color: #f6dfaa;
 }
 
 .ty-email-alert-tip svg {
   flex-shrink: 0;
   margin-top: 2px;
+  color: #d6a84e;
 }
 
-/* Pasos siguientes */
-.ty-steps-section {
-  margin-bottom: 44px;
-}
-
-.ty-section-heading {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 12px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #D6A84E;
-  margin-bottom: 20px;
-  display: block;
-}
-
-.ty-steps-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
-}
-
-.ty-step-card {
-  background: rgba(14, 18, 24, 0.7);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 16px;
-  padding: 24px 20px;
-  position: relative;
-  transition: transform 0.25s ease, border-color 0.25s ease;
-}
-
-.ty-step-card:hover {
-  transform: translateY(-3px);
-  border-color: rgba(214, 168, 78, 0.3);
-}
-
-.ty-step-number {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 11px;
-  font-weight: 600;
-  color: #D6A84E;
-  background: rgba(214, 168, 78, 0.1);
-  border: 1px solid rgba(214, 168, 78, 0.25);
-  display: inline-block;
-  padding: 2px 8px;
-  border-radius: 6px;
-  margin-bottom: 14px;
-}
-
-.ty-step-title {
-  font-size: 16px;
-  font-weight: 600;
-  color: #EDEFEF;
-  margin: 0 0 8px;
-}
-
-.ty-step-desc {
-  font-size: 13.5px;
-  line-height: 1.55;
-  color: #AEB5C0;
-  margin: 0;
-}
-
-/* Tarjeta Principal de Soporte WhatsApp */
+/* ── Tarjeta de Soporte ── */
 .ty-support-card {
-  background: linear-gradient(145deg, rgba(37, 211, 102, 0.08) 0%, rgba(14, 18, 24, 0.95) 60%, rgba(214, 168, 78, 0.06) 100%);
-  border: 1px solid rgba(37, 211, 102, 0.35);
-  border-radius: 20px;
-  padding: 36px 32px;
-  margin-bottom: 40px;
-  position: relative;
-  box-shadow: 0 16px 40px -12px rgba(37, 211, 102, 0.15);
+  background: rgba(14, 18, 25, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 18px;
+  padding: 32px 28px;
 }
 
 .ty-support-content {
-  max-width: 680px;
+  max-width: 600px;
   margin: 0 auto;
   text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
-.ty-support-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+.ty-support-kicker {
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 11px;
-  letter-spacing: 0.08em;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #25D366;
-  background: rgba(37, 211, 102, 0.12);
-  border: 1px solid rgba(37, 211, 102, 0.3);
-  padding: 4px 12px;
-  border-radius: 999px;
-  margin-bottom: 16px;
+  color: #9aa3b2;
+  margin-bottom: 10px;
 }
 
 .ty-support-title {
   font-family: 'Fraunces', Georgia, serif;
-  font-size: clamp(24px, 3.6vw, 32px);
+  font-size: clamp(22px, 3.2vw, 28px);
   font-weight: 500;
-  color: #EDEFEF;
-  margin: 0 0 14px;
+  line-height: 1.24;
+  color: #edefef;
+  margin: 0 0 10px;
+  text-wrap: balance;
 }
 
 .ty-support-desc {
   font-size: 15.5px;
   line-height: 1.6;
-  color: #AEB5C0;
-  margin: 0 0 28px;
-}
-
-/* Botón de WhatsApp */
-.ty-wa-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  background: #25D366;
-  color: #07190F;
-  font-weight: 700;
-  font-size: 16px;
-  padding: 16px 32px;
-  border-radius: 12px;
-  text-decoration: none;
-  transition: all 0.25s ease;
-  box-shadow: 0 8px 24px rgba(37, 211, 102, 0.35);
-  margin-bottom: 18px;
-}
-
-.ty-wa-btn:hover {
-  background: #20BD5A;
-  transform: translateY(-2px);
-  box-shadow: 0 12px 30px rgba(37, 211, 102, 0.5);
-  color: #000;
-}
-
-.ty-wa-icon {
-  width: 24px;
-  height: 24px;
-  flex-shrink: 0;
+  color: #b4bcc8;
+  margin: 0 0 22px;
 }
 
 .ty-support-subtext {
-  font-size: 13px;
-  color: #6D7584;
-  margin: 0;
+  font-size: 13.5px;
+  color: #8b95a5;
+  margin: 16px 0 0;
 }
 
 .ty-support-subtext a {
-  color: #D6A84E;
+  color: #d6a84e;
   text-decoration: underline;
-  text-underline-offset: 2px;
+  text-underline-offset: 3px;
 }
 
 .ty-support-subtext a:hover {
-  color: #F5CE7B;
+  color: #f5ce7b;
 }
 
-/* Atajos / Enlace directo al simulador */
-.ty-shortcuts {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 16px;
-  padding: 24px;
-  background: rgba(14, 18, 24, 0.4);
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  border-radius: 14px;
+/* ── Bloque de Cierre ── */
+.ty-closing {
+  text-align: center;
+  padding: 6px 0 8px;
 }
 
-.ty-shortcut-txt {
-  font-size: 14px;
-  color: #AEB5C0;
+.ty-closing p {
+  margin: 0;
+  font-family: 'Fraunces', Georgia, serif;
+  font-style: italic;
+  font-size: clamp(22px, 3vw, 27px);
+  color: #f1d08a;
+  letter-spacing: -0.01em;
 }
 
-.ty-shortcut-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 13.5px;
-  font-weight: 600;
-  color: #D6A84E;
-  background: rgba(214, 168, 78, 0.08);
-  border: 1px solid rgba(214, 168, 78, 0.25);
-  padding: 8px 18px;
-  border-radius: 8px;
-  text-decoration: none;
-  transition: all 0.2s ease;
-}
-
-.ty-shortcut-btn:hover {
-  background: rgba(214, 168, 78, 0.16);
-  border-color: #D6A84E;
-  color: #F5CE7B;
-}
-
-/* Footer de la página de gracias */
+/* ── Footer ── */
 .ty-footer {
-  padding: 36px 0 48px;
+  padding: 32px 0 44px;
   border-top: 1px solid rgba(255, 255, 255, 0.06);
   font-size: 12.5px;
-  color: #6D7584;
+  color: #6d7584;
 }
 
 .ty-footer-inner {
@@ -459,14 +448,14 @@
 }
 
 .ty-footer-links a {
-  color: #AEB5C0;
+  color: #aeb5c0;
   text-decoration: underline;
   text-underline-offset: 2px;
   transition: color 0.2s ease;
 }
 
 .ty-footer-links a:hover {
-  color: #D6A84E;
+  color: #d6a84e;
 }
 
 .ty-footer-copy {
@@ -474,25 +463,43 @@
   font-size: 11.5px;
 }
 
-/* Responsive */
-@media (max-width: 768px) {
-  .ty-steps-grid {
-    grid-template-columns: 1fr;
-    gap: 14px;
+/* ── Responsive ── */
+@media (max-width: 680px) {
+  .ty-main {
+    padding: 40px 0 56px;
   }
-  .ty-email-alert {
-    padding: 24px 20px;
+
+  .ty-wrap {
+    padding: 0 18px;
   }
+
+  .ty-step-item {
+    padding: 22px 20px;
+  }
+
   .ty-support-card {
-    padding: 28px 20px;
+    padding: 26px 20px;
   }
-  .ty-wa-btn {
+
+  .ty-btn {
     width: 100%;
-    padding: 14px 20px;
-    font-size: 15px;
+    padding: 14px 18px;
   }
+
+  .ty-divider {
+    margin: 30px 0;
+  }
+
   .ty-footer-inner {
     flex-direction: column;
     align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ty-btn,
+  .ty-btn-arrow,
+  .ty-footer-links a {
+    transition: none;
   }
 }
