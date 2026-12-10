@@ -3,18 +3,27 @@ import {
   ArrowLeft,
   ArrowRight,
   Award,
+  BarChart2,
   Check,
   CheckCircle2,
   Clock,
+  Compass,
+  Crosshair,
   ExternalLink,
   Gauge,
+  Layers,
+  Lock,
   Monitor,
   Play,
   ShieldCheck,
+  Sliders,
+  TrendingUp,
+  Users,
+  Zap,
 } from './IngIcons';
 import './ingresariosTheme.css';
 import './quiz.css';
-import WhatsAppSupportBubble, { WHATSAPP_OFFICIAL_BASE } from './WhatsAppSupportBubble';
+import { WHATSAPP_OFFICIAL_BASE } from './WhatsAppSupportBubble';
 import {
   CHECKOUT_URL,
   COUNTRY_CODES,
@@ -23,14 +32,137 @@ import {
   QUIZ_OFFER,
   QUIZ_QUESTIONS,
   QuizAnswersMap,
+  QuizIconKey,
+  VisualScenarioType,
   evaluateQuiz,
   getAttributionParams,
+  getInterlude2Copy,
   pushDataLayerEvent,
   resolveAbVariant,
 } from './quizData';
 
-type FlowStep = 'intro' | 'questions' | 'gate' | 'result';
+type FlowStep = 'intro' | 'questions' | 'interlude' | 'analyzing' | 'gate' | 'result';
 type RevealAct = 0 | 1 | 2 | 3;
+
+const ANALYZING_CHECKS = [
+  'Evaluando lectura de Griegas, Theta y volatilidad',
+  'Validando protocolo de pérdida máxima pre-clic',
+  'Calculando puntaje por pilar estratégico (0–100)',
+  'Preparando tu hoja de ruta recomendada',
+];
+
+function renderOptionIcon(iconKey?: QuizIconKey) {
+  switch (iconKey) {
+    case 'compass':
+      return <Compass size={19} />;
+    case 'layers':
+      return <Layers size={19} />;
+    case 'trending':
+      return <TrendingUp size={19} />;
+    case 'sliders':
+      return <Sliders size={19} />;
+    case 'crosshair':
+      return <Crosshair size={19} />;
+    case 'shield':
+      return <ShieldCheck size={19} />;
+    case 'clock':
+      return <Clock size={19} />;
+    case 'chart':
+      return <BarChart2 size={19} />;
+    case 'play':
+      return <Play size={19} />;
+    case 'monitor':
+      return <Monitor size={19} />;
+    case 'zap':
+      return <Zap size={19} />;
+    case 'check':
+    default:
+      return <Check size={19} />;
+  }
+}
+
+const ScenarioVisual: React.FC<{ type: VisualScenarioType }> = ({ type }) => {
+  if (type === 'theta_paradox') {
+    return (
+      <div className="qz-visual-scenario qz-vs-split" aria-hidden="true">
+        <div className="qz-vs-box is-emerald">
+          <span className="qz-vs-kicker">Subyacente</span>
+          <b className="qz-vs-val">+1.8% ↑</b>
+          <svg viewBox="0 0 120 32" className="qz-vs-spark">
+            <path d="M2,28 L28,22 L54,24 L82,12 L118,4" fill="none" stroke="#4ADE80" strokeWidth="2.4" strokeLinecap="round" />
+          </svg>
+        </div>
+        <div className="qz-vs-box is-rose">
+          <span className="qz-vs-kicker">Contrato Call</span>
+          <b className="qz-vs-val">-14.0% ↓</b>
+          <svg viewBox="0 0 120 32" className="qz-vs-spark">
+            <path d="M2,5 L32,14 L64,20 L92,26 L118,29" fill="none" stroke="#FB7185" strokeWidth="2.4" strokeLinecap="round" />
+          </svg>
+        </div>
+      </div>
+    );
+  }
+  if (type === 'risk_checklist') {
+    return (
+      <div className="qz-visual-scenario qz-vs-trio" aria-hidden="true">
+        <div className="qz-vs-pill">
+          <span>Dato 01</span>
+          <b>Riesgo máx.</b>
+        </div>
+        <div className="qz-vs-pill">
+          <span>Dato 02</span>
+          <b>Equilibrio</b>
+        </div>
+        <div className="qz-vs-pill">
+          <span>Dato 03</span>
+          <b>Escenario lateral</b>
+        </div>
+      </div>
+    );
+  }
+  if (type === 'lateral_theta') {
+    return (
+      <div className="qz-visual-scenario qz-vs-split" aria-hidden="true">
+        <div className="qz-vs-box">
+          <span className="qz-vs-kicker">Precio acción</span>
+          <b className="qz-vs-val is-muted">Lateral · 3 sem</b>
+          <svg viewBox="0 0 120 26" className="qz-vs-spark">
+            <line x1="2" y1="6" x2="118" y2="6" stroke="#233246" strokeDasharray="3 3" />
+            <path d="M2,13 L26,11 L52,15 L78,12 L118,14" fill="none" stroke="#94A3B8" strokeWidth="2" strokeLinecap="round" />
+            <line x1="2" y1="20" x2="118" y2="20" stroke="#233246" strokeDasharray="3 3" />
+          </svg>
+        </div>
+        <div className="qz-vs-box is-gold">
+          <span className="qz-vs-kicker">Reloj (Theta)</span>
+          <b className="qz-vs-val">Corre cada día</b>
+          <span className="qz-vs-subnote">¿Trabaja a tu favor o en contra?</span>
+        </div>
+      </div>
+    );
+  }
+  return (
+    <div className="qz-visual-scenario qz-vs-bars" aria-hidden="true">
+      <div className="qz-vs-bar-row">
+        <div className="qz-vs-bar-meta">
+          <span>100 acciones directas</span>
+          <span>100% capital</span>
+        </div>
+        <div className="qz-vs-bar-track">
+          <div className="qz-vs-bar-fill is-dim" style={{ inlineSize: '100%' }} />
+        </div>
+      </div>
+      <div className="qz-vs-bar-row">
+        <div className="qz-vs-bar-meta">
+          <span>Estructura con LEAPS</span>
+          <span className="is-emerald">&lt; 50% colateral</span>
+        </div>
+        <div className="qz-vs-bar-track">
+          <div className="qz-vs-bar-fill is-emerald" style={{ inlineSize: '46%' }} />
+        </div>
+      </div>
+    </div>
+  );
+};
 
 const REVEAL_TIMELINE_STEPS: { step: number; label: string }[] = [
   { step: 1, label: 'Tu puntaje' },
@@ -64,24 +196,59 @@ function getInitialFlowAndAnswers(): {
   initialRevealStep: RevealAct;
   initialAnswers: QuizAnswersMap;
   initialName: string;
+  isAnalyzingPreview: boolean;
 } {
   if (typeof window === 'undefined') {
-    return { initialStep: 'intro', initialRevealStep: 0, initialAnswers: {}, initialName: '' };
+    return {
+      initialStep: 'intro',
+      initialRevealStep: 0,
+      initialAnswers: {},
+      initialName: '',
+      isAnalyzingPreview: false,
+    };
   }
   const params = new URLSearchParams(window.location.search.toLowerCase());
-  if (params.get('preview') === 'result') {
-    const tier = params.get('tier') || '2';
+  const preview = params.get('preview');
+  const tier = params.get('tier') || '2';
+  const mockAnswers = PREVIEW_ANSWERS[tier] || PREVIEW_ANSWERS['2'];
+
+  if (preview === 'result') {
     const rawStep = Number(params.get('step'));
     const validReveal: RevealAct =
       rawStep >= 1 && rawStep <= 4 ? ((rawStep - 1) as RevealAct) : 0;
     return {
       initialStep: 'result',
       initialRevealStep: validReveal,
-      initialAnswers: PREVIEW_ANSWERS[tier] || PREVIEW_ANSWERS['2'],
+      initialAnswers: mockAnswers,
       initialName: 'Carlos',
+      isAnalyzingPreview: false,
     };
   }
-  return { initialStep: 'intro', initialRevealStep: 0, initialAnswers: {}, initialName: '' };
+  if (preview === 'interlude' || preview === 'interlude1' || preview === 'interlude2') {
+    return {
+      initialStep: 'interlude',
+      initialRevealStep: 0,
+      initialAnswers: mockAnswers,
+      initialName: '',
+      isAnalyzingPreview: false,
+    };
+  }
+  if (preview === 'gate' || preview === 'analyzing') {
+    return {
+      initialStep: preview,
+      initialRevealStep: 0,
+      initialAnswers: mockAnswers,
+      initialName: '',
+      isAnalyzingPreview: preview === 'analyzing',
+    };
+  }
+  return {
+    initialStep: 'intro',
+    initialRevealStep: 0,
+    initialAnswers: {},
+    initialName: '',
+    isAnalyzingPreview: false,
+  };
 }
 
 function validateField(field: keyof FieldErrors, state: LeadFormState): string | undefined {
@@ -134,6 +301,7 @@ export const DiagnosticQuizPage: React.FC = () => {
   const [liveStatus, setLiveStatus] = useState<string>('');
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
   const [isScrolled, setIsScrolled] = useState<boolean>(false);
+  const [analyzeStage, setAnalyzeStage] = useState<number>(boot.isAnalyzingPreview ? 4 : 0);
 
   const stepHeadingRef = useRef<HTMLHeadingElement>(null);
   const nameInputRef = useRef<HTMLInputElement>(null);
@@ -180,6 +348,30 @@ export const DiagnosticQuizPage: React.FC = () => {
     return () => window.cancelAnimationFrame(frame);
   }, [step, questionIdx, revealStep]);
 
+  // Secuencia animada de cálculo antes del gate (con soporte para prefers-reduced-motion y preview estático)
+  useEffect(() => {
+    if (step !== 'analyzing') return;
+    if (boot.isAnalyzingPreview) {
+      setAnalyzeStage(4);
+      return;
+    }
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) {
+      setAnalyzeStage(4);
+      const t = window.setTimeout(() => setStep('gate'), 600);
+      return () => window.clearTimeout(t);
+    }
+    setAnalyzeStage(0);
+    const timers = [
+      window.setTimeout(() => setAnalyzeStage(1), 280),
+      window.setTimeout(() => setAnalyzeStage(2), 580),
+      window.setTimeout(() => setAnalyzeStage(3), 880),
+      window.setTimeout(() => setAnalyzeStage(4), 1180),
+      window.setTimeout(() => setStep('gate'), 1600),
+    ];
+    return () => timers.forEach((t) => window.clearTimeout(t));
+  }, [step, boot.isAnalyzingPreview]);
+
   const goToRevealStep = (next: RevealAct) => {
     setRevealStep(next);
     pushDataLayerEvent('quiz_reveal_step', {
@@ -191,21 +383,50 @@ export const DiagnosticQuizPage: React.FC = () => {
   };
 
   const progressPct = useMemo(() => {
-    if (step === 'intro') return 0;
+    if (step === 'intro') return 10;
     if (step === 'questions') {
-      return Math.round(((questionIdx + 1) / QUIZ_QUESTIONS.length) * 85);
+      return Math.round(((questionIdx + 1) / QUIZ_QUESTIONS.length) * 82);
     }
-    if (step === 'gate') return 95;
+    if (step === 'interlude') return 56;
+    if (step === 'analyzing') return 92;
+    if (step === 'gate') return 96;
     return 100;
   }, [step, questionIdx]);
 
-  const handleStartQuiz = () => {
+  const handleSelectIntroExperience = (optionId: string) => {
+    const nextAnswers = { ...answers, experience: optionId };
+    setAnswers(nextAnswers);
     pushDataLayerEvent('quiz_start', {
       ab_variant: abResolution.variant.key,
       ab_headline: abResolution.variant.headline,
+      experience_choice: optionId,
     });
-    setStep('questions');
-    setQuestionIdx(0);
+
+    if (autoAdvanceTimerRef.current) {
+      window.clearTimeout(autoAdvanceTimerRef.current);
+    }
+    autoAdvanceTimerRef.current = window.setTimeout(() => {
+      setQuestionIdx(1);
+      setStep('questions');
+    }, 180);
+  };
+
+  const advanceFromQuestion = (idx: number, nextAnswers: QuizAnswersMap) => {
+    if (idx === 3) {
+      setStep('interlude');
+      return;
+    }
+    if (idx < QUIZ_QUESTIONS.length - 1) {
+      setQuestionIdx(idx + 1);
+      return;
+    }
+    const evalNow = evaluateQuiz(nextAnswers);
+    pushDataLayerEvent('quiz_questions_completed', {
+      ab_variant: abResolution.variant.key,
+      quiz_score: evalNow.score,
+      quiz_level: evalNow.levelKey,
+    });
+    setStep('analyzing');
   };
 
   const handleSelectOption = (optionId: string) => {
@@ -218,17 +439,7 @@ export const DiagnosticQuizPage: React.FC = () => {
     }
 
     autoAdvanceTimerRef.current = window.setTimeout(() => {
-      if (questionIdx < QUIZ_QUESTIONS.length - 1) {
-        setQuestionIdx((prev) => prev + 1);
-      } else {
-        const evalNow = evaluateQuiz(nextAnswers);
-        pushDataLayerEvent('quiz_questions_completed', {
-          ab_variant: abResolution.variant.key,
-          quiz_score: evalNow.score,
-          quiz_level: evalNow.levelKey,
-        });
-        setStep('gate');
-      }
+      advanceFromQuestion(questionIdx, nextAnswers);
     }, 220);
   };
 
@@ -236,10 +447,10 @@ export const DiagnosticQuizPage: React.FC = () => {
     if (autoAdvanceTimerRef.current) {
       window.clearTimeout(autoAdvanceTimerRef.current);
     }
-    if (questionIdx > 0) {
-      setQuestionIdx((prev) => prev - 1);
-    } else {
+    if (questionIdx <= 1) {
       setStep('intro');
+    } else {
+      setQuestionIdx((prev) => prev - 1);
     }
   };
 
@@ -248,11 +459,7 @@ export const DiagnosticQuizPage: React.FC = () => {
     if (autoAdvanceTimerRef.current) {
       window.clearTimeout(autoAdvanceTimerRef.current);
     }
-    if (questionIdx < QUIZ_QUESTIONS.length - 1) {
-      setQuestionIdx((prev) => prev + 1);
-    } else {
-      setStep('gate');
-    }
+    advanceFromQuestion(questionIdx, answers);
   };
 
   const handleFieldChange = (field: keyof LeadFormState, value: string) => {
@@ -406,6 +613,12 @@ export const DiagnosticQuizPage: React.FC = () => {
   const ringCircumference = 2 * Math.PI * ringRadius;
   const ringOffset = ringCircumference * (1 - evaluation.score / 100);
 
+  const introQuestion = QUIZ_QUESTIONS[0];
+  const interlude2 = useMemo(
+    () => getInterlude2Copy(answers.theta_iv, answers.defined_risk),
+    [answers.theta_iv, answers.defined_risk]
+  );
+
   return (
     <div className="ing-theme bg-tech-grid qz-page">
       <header className={`qz-header${isScrolled ? ' is-scrolled' : ''}`}>
@@ -420,337 +633,472 @@ export const DiagnosticQuizPage: React.FC = () => {
           </div>
 
           <div className="qz-header-status ing-badge-neutral">
-            {step === 'intro' && 'Diagnóstico · 2 min'}
-            {step === 'questions' && `Pregunta ${questionIdx + 1} / ${QUIZ_QUESTIONS.length}`}
+            {step === 'intro' && '1 / 7 · 2 min'}
+            {step === 'questions' && `${questionIdx + 1} / ${QUIZ_QUESTIONS.length}`}
+            {step === 'interlude' && 'Resumen parcial'}
+            {step === 'analyzing' && 'Calculando'}
             {step === 'gate' && 'Paso final'}
             {step === 'result' && `Resultado · ${revealStep + 1} / 4`}
           </div>
         </div>
+        <div
+          className="qz-header-progress"
+          role="progressbar"
+          aria-valuenow={progressPct}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-label={`Progreso del diagnóstico: ${progressPct}%`}
+        >
+          <div className="qz-header-progress-fill" style={{ inlineSize: `${progressPct}%` }} />
+        </div>
       </header>
 
       <main className="qz-main">
-        {/* ── PASO 1: PANTALLA INICIAL CON TEST A/B DE TÍTULO ── */}
+        {/* ── PASO 1: LIENZO ABIERTO CERO-FRICCIÓN CON BOTONES TÁCTILES INMEDIATOS ── */}
         {step === 'intro' && (
+          <section className="qz-open-stage">
+            <div className="qz-open-head">
+              <span className="ing-badge-gold">Test de opciones · 2 min</span>
+              <h1>{abResolution.variant.headline}</h1>
+              <p className="qz-tap-cue">
+                <span>Paso 1 de 7</span> · Toca tu nivel actual para empezar:
+              </p>
+            </div>
+
+            <div className="qz-choice-stack" role="group" aria-label={introQuestion.prompt}>
+              {introQuestion.options.map((opt) => {
+                const isChecked = answers.experience === opt.id;
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    className={`qz-choice-btn${isChecked ? ' is-selected' : ''}`}
+                    onClick={() => handleSelectIntroExperience(opt.id)}
+                  >
+                    <span className="qz-choice-icon" aria-hidden="true">
+                      {renderOptionIcon(opt.iconKey)}
+                    </span>
+                    <span className="qz-choice-copy">
+                      <strong>{opt.shortTitle || opt.label}</strong>
+                      {opt.shortDesc && <small>{opt.shortDesc}</small>}
+                    </span>
+                    <span className="qz-choice-go" aria-hidden="true">
+                      {isChecked ? <Check size={16} strokeWidth={2.6} /> : <ArrowRight size={16} />}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <p className="qz-open-foot">
+              Gratis · 7 preguntas · Puntaje inmediato 0–100 · Ingresarios
+            </p>
+          </section>
+        )}
+
+        {/* ── PASO 2: PREGUNTAS 2 A 7 EN LIENZO ABIERTO CON BOTONES CLICKEABLES INEQUÍVOCOS ── */}
+        {step === 'questions' && (
+          <section className="qz-open-stage" key={currentQuestion.id}>
+            <div className="qz-q-topbar">
+              <button
+                type="button"
+                className="qz-back-pill"
+                onClick={handlePrevQuestion}
+              >
+                <ArrowLeft size={15} aria-hidden="true" />
+                <span>{questionIdx <= 1 ? 'Inicio' : 'Anterior'}</span>
+              </button>
+              <span className="ing-badge-emerald">
+                {currentQuestion.category} · {questionIdx + 1}/{QUIZ_QUESTIONS.length}
+              </span>
+            </div>
+
+            {currentQuestion.visualType && (
+              <ScenarioVisual type={currentQuestion.visualType} />
+            )}
+
+            <h2 ref={stepHeadingRef} tabIndex={-1} className="qz-open-question">
+              {currentQuestion.prompt}
+            </h2>
+
+            <p className="qz-tap-cue">Toca una opción para continuar:</p>
+
+            <div className="qz-choice-stack" role="group" aria-label={currentQuestion.prompt}>
+              {currentQuestion.options.map((opt, idx) => {
+                const isChecked = answers[currentQuestion.id] === opt.id;
+                const letter = String.fromCharCode(65 + idx);
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    className={`qz-choice-btn${isChecked ? ' is-selected' : ''}`}
+                    onClick={() => handleSelectOption(opt.id)}
+                  >
+                    <span className="qz-choice-key" aria-hidden="true">
+                      {opt.iconKey ? renderOptionIcon(opt.iconKey) : letter}
+                    </span>
+                    <span className="qz-choice-copy">
+                      <strong>{opt.shortTitle || opt.label}</strong>
+                      {opt.shortDesc && <small>{opt.shortDesc}</small>}
+                    </span>
+                    <span className="qz-choice-go" aria-hidden="true">
+                      {isChecked ? <Check size={16} strokeWidth={2.6} /> : <ArrowRight size={16} />}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {answers[currentQuestion.id] && (
+              <div className="qz-open-next-row">
+                <button
+                  type="button"
+                  className="ing-btn-primary qz-btn-full"
+                  onClick={handleNextQuestion}
+                >
+                  <span>{questionIdx < QUIZ_QUESTIONS.length - 1 ? 'Continuar' : 'Calcular mi puntaje'}</span>
+                  <ArrowRight size={16} className="ing-btn-arrow" aria-hidden="true" />
+                </button>
+              </div>
+            )}
+          </section>
+        )}
+
+        {/* ── INTERLUDIO ÚNICO A MITAD DEL QUIZ (TRAS PREGUNTA 4) ── */}
+        {step === 'interlude' && (
+          <section className="qz-open-stage">
+            <div className="qz-card ing-top-beam qz-interlude-card">
+              <div className="qz-card-meta-bar">
+                <span className="ing-eyebrow ing-eyebrow--start">{interlude2.badge}</span>
+                <span className="ing-badge-emerald">4 / 7 completadas</span>
+              </div>
+
+              <div className="qz-interlude-host">
+                <img
+                  src="/juan-mentor.png"
+                  alt="Juan Fernando Villegas, fundador de Ingresarios"
+                  className="qz-interlude-avatar"
+                  width={56}
+                  height={56}
+                />
+                <h2 ref={stepHeadingRef} tabIndex={-1}>
+                  {interlude2.headline}
+                </h2>
+              </div>
+
+              <p className="qz-interlude-body">{interlude2.body}</p>
+              <p className="qz-interlude-note">{interlude2.highlight}</p>
+
+              <div className="qz-question-nav">
+                <button
+                  type="button"
+                  className="ing-btn-secondary"
+                  onClick={() => {
+                    setQuestionIdx(3);
+                    setStep('questions');
+                  }}
+                >
+                  <ArrowLeft size={16} aria-hidden="true" />
+                  <span>Anterior</span>
+                </button>
+                <button
+                  type="button"
+                  className="ing-btn-primary ing-btn-sheen"
+                  id="qz-interlude-next"
+                  onClick={() => {
+                    setQuestionIdx(4);
+                    setStep('questions');
+                  }}
+                >
+                  <span>Últimas 3 preguntas</span>
+                  <ArrowRight size={17} className="ing-btn-arrow" aria-hidden="true" />
+                </button>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* ── PANTALLA DE ANÁLISIS ANIMADA (HEYFLOW / NOOM / PROSE) ── */}
+        {step === 'analyzing' && (
           <section className="qz-stage">
             <div className="qz-container qz-narrow">
-              <div className="qz-card ing-top-beam qz-intro-card">
+              <div className="qz-card ing-top-beam qz-analyzing-card">
                 <div className="qz-card-meta-bar">
-                  <span className="ing-eyebrow ing-eyebrow--start">
-                    Evaluación práctica de opciones
-                  </span>
-                  <span className="ing-badge-emerald">Test de nivel</span>
+                  <span className="ing-eyebrow ing-eyebrow--start">Procesando respuestas</span>
+                  <span className="ing-badge-emerald">Calculando scorecard</span>
                 </div>
-                <h1>{abResolution.variant.headline}</h1>
-                <p className="qz-lead">{abResolution.variant.subhead}</p>
 
-                <ul className="qz-intro-points">
-                  <li>
-                    <span className="qz-point-icon" aria-hidden="true">
-                      <Clock size={18} />
-                    </span>
-                    <span>7 preguntas rápidas basadas en escenarios reales de mercado (menos de 2 minutos).</span>
-                  </li>
-                  <li>
-                    <span className="qz-point-icon" aria-hidden="true">
-                      <Gauge size={18} />
-                    </span>
-                    <span>Recibes tu puntuación sobre 100 y qué ajustan los traders antes de comprometer capital.</span>
-                  </li>
-                  <li>
-                    <span className="qz-point-icon" aria-hidden="true">
-                      <Check size={18} />
-                    </span>
-                    <span>Ruta recomendada al instante según tu experiencia actual en Call, Put y estrategias.</span>
-                  </li>
+                <h2 ref={stepHeadingRef} tabIndex={-1} className="qz-analyzing-title">
+                  Calibrando tu perfil y puntuación en opciones…
+                </h2>
+
+                <div className="qz-analyzing-progress">
+                  <div
+                    className="qz-analyzing-fill"
+                    style={{ inlineSize: `${Math.min(100, analyzeStage * 25)}%` }}
+                  />
+                </div>
+
+                <ul className="qz-analyzing-list">
+                  {ANALYZING_CHECKS.map((label, idx) => {
+                    const done = analyzeStage > idx;
+                    return (
+                      <li key={label} className={done ? 'is-done' : ''}>
+                        <span className="qz-analyzing-icon" aria-hidden="true">
+                          {done ? <CheckCircle2 size={17} /> : <Clock size={17} />}
+                        </span>
+                        <span>{label}</span>
+                      </li>
+                    );
+                  })}
                 </ul>
 
-                <div className="qz-intro-cta">
+                {boot.isAnalyzingPreview && (
                   <button
                     type="button"
-                    className="ing-btn-primary ing-btn-sheen qz-btn-full"
-                    id="qz-btn-start"
-                    onClick={handleStartQuiz}
+                    className="ing-btn-primary qz-btn-full"
+                    onClick={() => setStep('gate')}
                   >
-                    <span>Comenzar diagnóstico</span>
-                    <ArrowRight size={17} className="ing-btn-arrow" aria-hidden="true" />
+                    <span>Continuar al desbloqueo</span>
+                    <ArrowRight size={16} className="ing-btn-arrow" aria-hidden="true" />
                   </button>
-                  <p className="qz-footnote">Sin costo · Resultado inmediato al finalizar las 7 preguntas</p>
-                </div>
+                )}
               </div>
             </div>
           </section>
         )}
 
-        {/* ── PASO 2: PREGUNTAS 1 A 7 ── */}
-        {step === 'questions' && (
-          <section className="qz-stage">
-            <div className="qz-container qz-narrow">
-              <div className="qz-progress-wrap">
-                <div className="qz-progress-labels">
-                  <span>{currentQuestion.category}</span>
-                  <span>
-                    Pregunta {questionIdx + 1} de {QUIZ_QUESTIONS.length} ({progressPct}%)
-                  </span>
-                </div>
-                <progress
-                  className="qz-progress"
-                  value={progressPct}
-                  max={100}
-                  aria-label={`Progreso del diagnóstico: ${progressPct}%`}
-                />
-              </div>
+        {/* ── PASO 3: GATE VALUE-FIRST (GRÁFICO + RESULTADO BORROSO VISIBLE ARRIBA DEL PLIEGUE) ── */}
+        {step === 'gate' && (
+          <section className="qz-gate-stage">
+            <div className="qz-container qz-gate-container">
+              <div className="qz-gate-layout">
+                {/* Preview borroso del gráfico y resultado real */}
+                <aside className="qz-card qz-preview-locked" aria-label="Vista previa difuminada de tu resultado">
+                  <div className="qz-blur-stage">
+                    <div className="qz-blurred-card" aria-hidden="true">
+                      <div className="qz-blur-top">
+                        <div className="qz-blur-ring-wrap">
+                          <svg viewBox="0 0 140 140" className="qz-blur-ring-svg">
+                            <circle cx="70" cy="70" r={ringRadius} className="qz-ring-bg" />
+                            <circle
+                              cx="70"
+                              cy="70"
+                              r={ringRadius}
+                              className="qz-ring-fill"
+                              strokeDasharray={ringCircumference}
+                              strokeDashoffset={ringOffset}
+                            />
+                          </svg>
+                          <div className="qz-blur-ring-val">
+                            <b>{evaluation.score}</b>
+                            <span>/100</span>
+                          </div>
+                        </div>
 
-              <div className="qz-card qz-question-card">
-                {currentQuestion.scenario && (
-                  <div className="qz-scenario-strip">
-                    <span className="qz-scenario-badge">{currentQuestion.scenario.badge}</span>
-                    <div className="qz-scenario-metrics">
-                      <span>{currentQuestion.scenario.metricLeft}</span>
-                      <span className="qz-scenario-right">{currentQuestion.scenario.metricRight}</span>
+                        <div className="qz-blur-summary">
+                          <span className="qz-blur-level-pill">Nivel · {evaluation.levelLabel}</span>
+                          <div className="qz-blur-title">{evaluation.positiveHeadline}</div>
+                          <svg viewBox="0 0 220 42" className="qz-blur-trend">
+                            <defs>
+                              <linearGradient id="qzBlurGrad" x1="0" y1="0" x2="1" y2="0">
+                                <stop offset="0%" stopColor="#D6A84E" />
+                                <stop offset="100%" stopColor="#22C55E" />
+                              </linearGradient>
+                            </defs>
+                            <path
+                              d="M4,34 C44,32 76,24 114,20 C148,16 178,10 216,4"
+                              fill="none"
+                              stroke="url(#qzBlurGrad)"
+                              strokeWidth="3.5"
+                              strokeLinecap="round"
+                            />
+                            <circle cx="136" cy="17" r="5" fill="#4ADE80" />
+                          </svg>
+                        </div>
+                      </div>
+
+                      <div className="qz-blur-pillars">
+                        {evaluation.pillars.map((p) => (
+                          <div key={p.id} className={`qz-blur-pillar is-${p.status}`}>
+                            <div className="qz-blur-pillar-head">
+                              <span>{p.label}</span>
+                              <b>{p.scorePct}%</b>
+                            </div>
+                            <div className="qz-blur-track">
+                              <div className="qz-blur-fill" style={{ inlineSize: `${p.scorePct}%` }} />
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="qz-lock-pill">
+                      <span className="qz-lock-pill-icon" aria-hidden="true">
+                        <Lock size={14} />
+                      </span>
+                      <span>
+                        Resultado listo · <b>{Math.max(1, evaluation.displayInsights.length)} puntos ciegos</b>
+                      </span>
                     </div>
                   </div>
-                )}
+                </aside>
 
-                <h2 ref={stepHeadingRef} tabIndex={-1} className="qz-question-title">
-                  {currentQuestion.prompt}
-                </h2>
-
-                <fieldset className="qz-options-fieldset">
-                  <legend className="visually-hidden">{currentQuestion.prompt}</legend>
-                  <div className="qz-options-list">
-                    {currentQuestion.options.map((opt, idx) => {
-                      const isChecked = answers[currentQuestion.id] === opt.id;
-                      const letter = String.fromCharCode(65 + idx);
-                      return (
-                        <label
-                          key={opt.id}
-                          className={`qz-option-tile${isChecked ? ' is-selected' : ''}`}
-                        >
-                          <input
-                            type="radio"
-                            name={`question-${currentQuestion.id}`}
-                            value={opt.id}
-                            checked={isChecked}
-                            onChange={() => handleSelectOption(opt.id)}
-                          />
-                          <span className="qz-option-key" aria-hidden="true">
-                            {letter}
-                          </span>
-                          <span className="qz-option-text">{opt.label}</span>
-                        </label>
-                      );
-                    })}
-                  </div>
-                </fieldset>
-
-                <div className="qz-question-nav">
-                  <button
-                    type="button"
-                    className="ing-btn-secondary"
-                    onClick={handlePrevQuestion}
-                  >
-                    <ArrowLeft size={16} aria-hidden="true" />
-                    <span>{questionIdx === 0 ? 'Volver' : 'Anterior'}</span>
-                  </button>
-
-                  {answers[currentQuestion.id] && (
-                    <button
-                      type="button"
-                      className="ing-btn-primary"
-                      onClick={handleNextQuestion}
-                    >
-                      <span>{questionIdx < QUIZ_QUESTIONS.length - 1 ? 'Siguiente' : 'Continuar'}</span>
-                      <ArrowRight size={16} className="ing-btn-arrow" aria-hidden="true" />
-                    </button>
-                  )}
-                </div>
-              </div>
-            </div>
-          </section>
-        )}
-
-        {/* ── PASO 3: COMPUERTA DE CAPTURA DE LEAD PARA VER RESULTADO ── */}
-        {step === 'gate' && (
-          <section className="qz-stage">
-            <div className="qz-container qz-narrow">
-              <div className="qz-progress-wrap">
-                <div className="qz-progress-labels">
-                  <span>Evaluación completada</span>
-                  <span>95% · Último paso</span>
-                </div>
-                <progress
-                  className="qz-progress"
-                  value={95}
-                  max={100}
-                  aria-label="Progreso del diagnóstico: 95%"
-                />
-              </div>
-
-              <div className="qz-card ing-top-beam qz-gate-card">
-                <div className="qz-card-meta-bar">
-                  <span className="ing-eyebrow ing-eyebrow--start">Tu diagnóstico y puntuación están listos</span>
-                  <span className="ing-badge-emerald">Paso final</span>
-                </div>
-                <h2 ref={stepHeadingRef} tabIndex={-1} className="qz-gate-title">
-                  ¿A dónde te enviamos tu puntaje y recomendación?
-                </h2>
-                <p className="qz-gate-sub">
-                  Ingresa tus datos para desbloquear ahora mismo tu puntuación sobre 100, el detalle de tus respuestas y el siguiente paso recomendado para tu nivel.
-                </p>
-
-                <form noValidate onSubmit={handleLeadSubmit} className="qz-form">
-                  {/* Región viva única para lectores de pantalla */}
-                  <div className="visually-hidden" aria-live="polite">
-                    {liveStatus}
+                <div className="qz-card ing-top-beam qz-gate-card">
+                  <div className="qz-gate-head">
+                    <span className="ing-badge-emerald">96% · Paso final</span>
+                    <h2 ref={stepHeadingRef} tabIndex={-1} className="qz-gate-title">
+                      Desbloquea tu puntaje y diagnóstico
+                    </h2>
+                    <p className="qz-gate-sub">
+                      Ingresa tus datos para ver tu gráfico completo al instante:
+                    </p>
                   </div>
 
-                  {/* Honeypot anti-bots */}
-                  <div className="visually-hidden" aria-hidden="true">
-                    <label htmlFor="qz-website">Sitio web</label>
-                    <input
-                      id="qz-website"
-                      name="companyWebsite"
-                      type="text"
-                      tabIndex={-1}
-                      autoComplete="off"
-                      value={lead.companyWebsite}
-                      onChange={(e) => handleFieldChange('companyWebsite', e.target.value)}
-                    />
-                  </div>
+                  <form noValidate onSubmit={handleLeadSubmit} className="qz-form">
+                    {/* Región viva única para lectores de pantalla */}
+                    <div className="visually-hidden" aria-live="polite">
+                      {liveStatus}
+                    </div>
 
-                  <div className="qz-field">
-                    <label htmlFor="qz-name">
-                      Nombre completo <span aria-hidden="true">*</span>
-                    </label>
-                    <input
-                      ref={nameInputRef}
-                      id="qz-name"
-                      name="name"
-                      type="text"
-                      required
-                      minLength={2}
-                      autoComplete="name"
-                      enterKeyHint="next"
-                      placeholder="Ej. Andrés Morales"
-                      value={lead.name}
-                      onChange={(e) => handleFieldChange('name', e.target.value)}
-                      onBlur={() => handleFieldBlur('name')}
-                      aria-invalid={Boolean(touched.name && errors.name)}
-                      aria-describedby={touched.name && errors.name ? 'qz-name-error' : undefined}
-                      className={touched.name && errors.name ? 'is-invalid' : undefined}
-                    />
-                    {touched.name && errors.name && (
-                      <div id="qz-name-error" className="qz-error-msg">
-                        <span role="img" aria-label="Error">!</span>
-                        <span>{errors.name}</span>
-                      </div>
-                    )}
-                  </div>
-
-                  <div className="qz-field">
-                    <label htmlFor="qz-email">
-                      Correo electrónico <span aria-hidden="true">*</span>
-                    </label>
-                    <span id="qz-email-hint" className="qz-hint">
-                      Formato: tu@correo.com
-                    </span>
-                    <input
-                      ref={emailInputRef}
-                      id="qz-email"
-                      name="email"
-                      type="email"
-                      required
-                      autoComplete="email"
-                      autoCorrect="off"
-                      autoCapitalize="none"
-                      spellCheck={false}
-                      enterKeyHint="next"
-                      placeholder="andres@correo.com"
-                      value={lead.email}
-                      onChange={(e) => handleFieldChange('email', e.target.value)}
-                      onBlur={() => handleFieldBlur('email')}
-                      aria-invalid={Boolean(touched.email && errors.email)}
-                      aria-describedby={
-                        touched.email && errors.email ? 'qz-email-hint qz-email-error' : 'qz-email-hint'
-                      }
-                      className={touched.email && errors.email ? 'is-invalid' : undefined}
-                    />
-                    {touched.email && errors.email && (
-                      <div id="qz-email-error" className="qz-error-msg">
-                        <span role="img" aria-label="Error">!</span>
-                        <span>{errors.email}</span>
-                      </div>
-                    )}
-                  </div>
-
-                  <div className="qz-field">
-                    <label htmlFor="qz-phone">
-                      Número de WhatsApp <span aria-hidden="true">*</span>
-                    </label>
-                    <span id="qz-phone-hint" className="qz-hint">
-                      Selecciona tu país e ingresa tu número sin el código de país.
-                    </span>
-                    <div className="qz-phone-row">
-                      <select
-                        id="qz-country"
-                        name="countryCode"
-                        aria-label="Código de país"
-                        value={lead.countryCode}
-                        onChange={(e) => handleFieldChange('countryCode', e.target.value)}
-                      >
-                        {COUNTRY_CODES.map((c) => (
-                          <option key={c.code} value={c.code}>
-                            {c.label}
-                          </option>
-                        ))}
-                      </select>
+                    {/* Honeypot anti-bots */}
+                    <div className="visually-hidden" aria-hidden="true">
+                      <label htmlFor="qz-website">Sitio web</label>
                       <input
-                        ref={phoneInputRef}
-                        id="qz-phone"
-                        name="phone"
-                        type="tel"
-                        inputMode="tel"
-                        required
-                        minLength={7}
-                        autoComplete="tel-national"
-                        enterKeyHint="done"
-                        placeholder="300 123 4567"
-                        value={lead.phone}
-                        onChange={(e) => handleFieldChange('phone', e.target.value)}
-                        onBlur={() => handleFieldBlur('phone')}
-                        aria-invalid={Boolean(touched.phone && errors.phone)}
-                        aria-describedby={
-                          touched.phone && errors.phone ? 'qz-phone-hint qz-phone-error' : 'qz-phone-hint'
-                        }
-                        className={touched.phone && errors.phone ? 'is-invalid' : undefined}
+                        id="qz-website"
+                        name="companyWebsite"
+                        type="text"
+                        tabIndex={-1}
+                        autoComplete="off"
+                        value={lead.companyWebsite}
+                        onChange={(e) => handleFieldChange('companyWebsite', e.target.value)}
                       />
                     </div>
-                    {touched.phone && errors.phone && (
-                      <div id="qz-phone-error" className="qz-error-msg">
-                        <span role="img" aria-label="Error">!</span>
-                        <span>{errors.phone}</span>
+
+                    <div className="qz-field">
+                      <label htmlFor="qz-name">
+                        Nombre completo <span aria-hidden="true">*</span>
+                      </label>
+                      <input
+                        ref={nameInputRef}
+                        id="qz-name"
+                        name="name"
+                        type="text"
+                        required
+                        minLength={2}
+                        autoComplete="name"
+                        enterKeyHint="next"
+                        placeholder="Ej. Andrés Morales"
+                        value={lead.name}
+                        onChange={(e) => handleFieldChange('name', e.target.value)}
+                        onBlur={() => handleFieldBlur('name')}
+                        aria-invalid={Boolean(touched.name && errors.name)}
+                        aria-describedby={touched.name && errors.name ? 'qz-name-error' : undefined}
+                        className={touched.name && errors.name ? 'is-invalid' : undefined}
+                      />
+                      {touched.name && errors.name && (
+                        <div id="qz-name-error" className="qz-error-msg">
+                          <span role="img" aria-label="Error">!</span>
+                          <span>{errors.name}</span>
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="qz-field">
+                      <label htmlFor="qz-email">
+                        Correo electrónico <span aria-hidden="true">*</span>
+                      </label>
+                      <input
+                        ref={emailInputRef}
+                        id="qz-email"
+                        name="email"
+                        type="email"
+                        required
+                        autoComplete="email"
+                        autoCorrect="off"
+                        autoCapitalize="none"
+                        spellCheck={false}
+                        enterKeyHint="next"
+                        placeholder="tu@correo.com"
+                        value={lead.email}
+                        onChange={(e) => handleFieldChange('email', e.target.value)}
+                        onBlur={() => handleFieldBlur('email')}
+                        aria-invalid={Boolean(touched.email && errors.email)}
+                        aria-describedby={touched.email && errors.email ? 'qz-email-error' : undefined}
+                        className={touched.email && errors.email ? 'is-invalid' : undefined}
+                      />
+                      {touched.email && errors.email && (
+                        <div id="qz-email-error" className="qz-error-msg">
+                          <span role="img" aria-label="Error">!</span>
+                          <span>{errors.email}</span>
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="qz-field">
+                      <label htmlFor="qz-phone">
+                        WhatsApp <span aria-hidden="true">*</span>
+                      </label>
+                      <div className="qz-phone-row">
+                        <select
+                          id="qz-country"
+                          name="countryCode"
+                          aria-label="Código de país"
+                          value={lead.countryCode}
+                          onChange={(e) => handleFieldChange('countryCode', e.target.value)}
+                        >
+                          {COUNTRY_CODES.map((c) => (
+                            <option key={c.code} value={c.code}>
+                              {c.label}
+                            </option>
+                          ))}
+                        </select>
+                        <input
+                          ref={phoneInputRef}
+                          id="qz-phone"
+                          name="phone"
+                          type="tel"
+                          inputMode="tel"
+                          required
+                          minLength={7}
+                          autoComplete="tel-national"
+                          enterKeyHint="done"
+                          placeholder="300 123 4567"
+                          value={lead.phone}
+                          onChange={(e) => handleFieldChange('phone', e.target.value)}
+                          onBlur={() => handleFieldBlur('phone')}
+                          aria-invalid={Boolean(touched.phone && errors.phone)}
+                          aria-describedby={touched.phone && errors.phone ? 'qz-phone-error' : undefined}
+                          className={touched.phone && errors.phone ? 'is-invalid' : undefined}
+                        />
                       </div>
-                    )}
-                  </div>
+                      {touched.phone && errors.phone && (
+                        <div id="qz-phone-error" className="qz-error-msg">
+                          <span role="img" aria-label="Error">!</span>
+                          <span>{errors.phone}</span>
+                        </div>
+                      )}
+                    </div>
 
-                  <button
-                    type="submit"
-                    className="ing-btn-primary ing-btn-sheen qz-btn-full"
-                    id="qz-btn-submit-lead"
-                    disabled={isSubmitting}
-                  >
-                    <span>
-                      {isSubmitting ? 'Calculando tu diagnóstico…' : 'Ver mi puntuación y diagnóstico'}
-                    </span>
-                    {!isSubmitting && (
-                      <ArrowRight size={17} className="ing-btn-arrow" aria-hidden="true" />
-                    )}
-                  </button>
+                    <button
+                      type="submit"
+                      className="ing-btn-primary ing-btn-sheen qz-btn-full"
+                      id="qz-btn-submit-lead"
+                      disabled={isSubmitting}
+                    >
+                      <span>
+                        {isSubmitting ? 'Desbloqueando…' : 'Desbloquear mi resultado'}
+                      </span>
+                      {!isSubmitting && (
+                        <ArrowRight size={17} className="ing-btn-arrow" aria-hidden="true" />
+                      )}
+                    </button>
 
-                  <p className="qz-privacy-note">
-                    Tus datos están protegidos bajo la política de privacidad de Ingresarios. Cero spam.
-                  </p>
-                </form>
+                    <p className="qz-privacy-note">
+                      Protegido bajo la política de Ingresarios · Cero spam.
+                    </p>
+                  </form>
+                </div>
               </div>
             </div>
           </section>
@@ -849,6 +1197,40 @@ export const DiagnosticQuizPage: React.FC = () => {
                         style={{ insetInlineStart: `${Math.min(96, Math.max(8, evaluation.score))}%` }}
                         aria-hidden="true"
                       />
+                    </div>
+                  </div>
+
+                  {/* Desglose Scorecard por 4 Pilares (Patrón ScoreApp / Heyflow) */}
+                  <div className="qz-scorecard-block">
+                    <div className="qz-scorecard-head">
+                      <span>Desglose por pilar operativo</span>
+                      <span>Basado en tus 4 escenarios</span>
+                    </div>
+                    <div className="qz-pillars-grid">
+                      {evaluation.pillars.map((pillar) => (
+                        <div key={pillar.id} className={`qz-pillar-item is-${pillar.status}`}>
+                          <div className="qz-pillar-top">
+                            <strong>{pillar.label}</strong>
+                            <span
+                              className={
+                                pillar.status === 'strong'
+                                  ? 'ing-badge-emerald'
+                                  : pillar.status === 'partial'
+                                  ? 'ing-badge-gold'
+                                  : 'ing-badge-rose'
+                              }
+                            >
+                              {pillar.badgeLabel}
+                            </span>
+                          </div>
+                          <div className="qz-pillar-track">
+                            <div
+                              className="qz-pillar-fill"
+                              style={{ inlineSize: `${pillar.scorePct}%` }}
+                            />
+                          </div>
+                        </div>
+                      ))}
                     </div>
                   </div>
 
@@ -1160,8 +1542,6 @@ export const DiagnosticQuizPage: React.FC = () => {
           <span>Ingresarios © {new Date().getFullYear()} · Todos los derechos reservados.</span>
         </div>
       </footer>
-
-      <WhatsAppSupportBubble message="Hola equipo de Ingresarios, acabo de hacer el diagnóstico de nivel en opciones financieras y tengo una consulta." />
     </div>
   );
 };

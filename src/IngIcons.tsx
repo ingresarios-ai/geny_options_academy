@@ -185,3 +185,72 @@ export const X: React.FC<IngIconProps> = (props) => (
     <path d="m6 6 12 12" />
   </BaseIcon>
 );
+
+export const BarChart2: React.FC<IngIconProps> = (props) => (
+  <BaseIcon {...props}>
+    <line x1="18" y1="20" x2="18" y2="10" />
+    <line x1="12" y1="20" x2="12" y2="4" />
+    <line x1="6" y1="20" x2="6" y2="14" />
+  </BaseIcon>
+);
+
+export const Crosshair: React.FC<IngIconProps> = (props) => (
+  <BaseIcon {...props}>
+    <circle cx="12" cy="12" r="10" />
+    <line x1="22" y1="12" x2="18" y2="12" />
+    <line x1="6" y1="12" x2="2" y2="12" />
+    <line x1="12" y1="6" x2="12" y2="2" />
+    <line x1="12" y1="22" x2="12" y2="18" />
+  </BaseIcon>
+);
+
+export const Layers: React.FC<IngIconProps> = (props) => (
+  <BaseIcon {...props}>
+    <polygon points="12 2 2 7 12 12 22 7 12 2" />
+    <polyline points="2 12 12 17 22 12" />
+    <polyline points="2 17 12 22 22 17" />
+  </BaseIcon>
+);
+
+export const Lock: React.FC<IngIconProps> = (props) => (
+  <BaseIcon {...props}>
+    <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+  </BaseIcon>
+);
+
+export const Sliders: React.FC<IngIconProps> = (props) => (
+  <BaseIcon {...props}>
+    <line x1="4" y1="21" x2="4" y2="14" />
+    <line x1="4" y1="10" x2="4" y2="3" />
+    <line x1="12" y1="21" x2="12" y2="12" />
+    <line x1="12" y1="8" x2="12" y2="3" />
+    <line x1="20" y1="21" x2="20" y2="16" />
+    <line x1="20" y1="12" x2="20" y2="3" />
+    <line x1="1" y1="14" x2="7" y2="14" />
+    <line x1="9" y1="8" x2="15" y2="8" />
+    <line x1="17" y1="16" x2="23" y2="16" />
+  </BaseIcon>
+);
+
+export const TrendingUp: React.FC<IngIconProps> = (props) => (
+  <BaseIcon {...props}>
+    <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
+    <polyline points="16 7 22 7 22 13" />
+  </BaseIcon>
+);
+
+export const Users: React.FC<IngIconProps> = (props) => (
+  <BaseIcon {...props}>
+    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+    <circle cx="9" cy="7" r="4" />
+    <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+  </BaseIcon>
+);
+
+export const Zap: React.FC<IngIconProps> = (props) => (
+  <BaseIcon {...props}>
+    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+  </BaseIcon>
+);
