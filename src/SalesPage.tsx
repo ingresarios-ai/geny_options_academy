@@ -3,7 +3,7 @@ import './sales.css';
 import { TradingOptionsHeroBg } from './HeroFx';
 import WhatsAppSupportBubble, { WHATSAPP_OFFICIAL_BASE } from './WhatsAppSupportBubble';
 
-export type SalesVariant = 'default' | 'v1' | 'v2';
+export type SalesVariant = 'default' | 'v1' | 'v2' | 'v3';
 
 export interface SalesPageProps {
   variant?: SalesVariant;

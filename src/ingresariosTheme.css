@@ -1,0 +1,422 @@
+/* ==========================================================================
+   INGRESARIOS INSTITUTIONAL DESIGN SYSTEM — TOKENS & SHARED UTILITIES
+   Dark Institutional Fintech / Terminal Editorial
+   Scoped via .ing-theme / body.ing-theme-active so legacy routes stay intact.
+   ========================================================================== */
+
+:root {
+  /* Fondos base */
+  --ing-bg-deep: #06090D;
+  --ing-bg-alt: #0B1018;
+  --ing-bg-banner: #070B10;
+
+  /* Superficies y tarjetas */
+  --ing-card: #080C12;
+  --ing-elevated: #0D141E;
+  --ing-elevated-hover: #131E2C;
+  --ing-glass: rgba(8, 15, 24, 0.85);
+  --ing-highlight: #091512;
+  --ing-highlight-border: rgba(34, 197, 94, 0.40);
+
+  /* Acento principal (Verde Esmeralda Institucional) */
+  --ing-emerald: #22C55E;
+  --ing-emerald-hover: #16A34A;
+  --ing-emerald-text: #4ADE80;
+  --ing-emerald-grad: linear-gradient(to right, #4ADE80, #86EFAC, #22C55E);
+
+  /* Acento secundario dorado (ofertas, lanzamientos y badges VIP) */
+  --ing-gold: #D6A84E;
+  --ing-gold-mid: #E5B85B;
+  --ing-gold-light: #F1D08A;
+  --ing-gold-bg: rgba(214, 168, 78, 0.15);
+  --ing-gold-border: rgba(214, 168, 78, 0.45);
+
+  /* Acento semántico de advertencia / límites (Rose) */
+  --ing-rose-bg: rgba(244, 63, 94, 0.10);
+  --ing-rose-text: #FDA4AF;
+  --ing-rose-strong: #FB7185;
+  --ing-rose-border: rgba(244, 63, 94, 0.25);
+
+  /* Escala de textos WCAG AA */
+  --ing-text-h: #FFFFFF;
+  --ing-text-sub: #E2E8F0;
+  --ing-text-body: #CBD5E1;
+  --ing-text-muted: #94A3B8;
+  --ing-text-dim: #64748B;
+
+  /* Bordes y divisores de 1px nítidos */
+  --ing-divider: #1A2433;
+  --ing-border: #1E2B3B;
+  --ing-border-2: #233246;
+  --ing-border-3: #263040;
+  --ing-glass-border: rgba(255, 255, 255, 0.14);
+
+  /* Familias tipográficas */
+  --ing-font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --ing-font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --ing-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Curva de movimiento sobria */
+  --ing-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Scrollbar personalizada únicamente en rutas con el sistema Ingresarios */
+html.ing-theme-html {
+  scrollbar-width: thin;
+  scrollbar-color: #1E2630 #06090D;
+}
+
+html.ing-theme-html::-webkit-scrollbar,
+body.ing-theme-active::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+html.ing-theme-html::-webkit-scrollbar-track,
+body.ing-theme-active::-webkit-scrollbar-track {
+  background: #06090D;
+}
+
+html.ing-theme-html::-webkit-scrollbar-thumb,
+body.ing-theme-active::-webkit-scrollbar-thumb {
+  background: #1E2630;
+  border-radius: 999px;
+}
+
+html.ing-theme-html::-webkit-scrollbar-thumb:hover,
+body.ing-theme-active::-webkit-scrollbar-thumb:hover {
+  background: #2A3442;
+}
+
+/* Selección de texto */
+.ing-theme ::selection {
+  background: rgba(34, 197, 94, 0.30);
+  color: #4ADE80;
+}
+
+/* Focus visible accesible */
+.ing-theme :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid #22C55E;
+  outline-offset: 3px;
+}
+
+/* Base tipográfica dentro del tema */
+.ing-theme {
+  background-color: var(--ing-bg-deep);
+  color: var(--ing-text-body);
+  font-family: var(--ing-font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+.ing-theme h1,
+.ing-theme h2,
+.ing-theme h3,
+.ing-theme h4 {
+  font-family: var(--ing-font-display);
+  color: var(--ing-text-h);
+  letter-spacing: -0.02em;
+}
+
+/* Retícula técnica sutil */
+.bg-tech-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Gradientes de palabras clave */
+.ing-emerald-grad {
+  background-image: linear-gradient(to right, #4ADE80, #86EFAC, #22C55E);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.ing-gold-grad {
+  background-image: linear-gradient(to right, #D6A84E, #F1D08A, #E5B85B);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Eyebrow institucional con líneas laterales finas */
+.ing-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--ing-font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ing-emerald-text);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  line-height: 1.3;
+}
+
+@media (min-width: 640px) {
+  .ing-eyebrow {
+    font-size: 12px;
+  }
+}
+
+.ing-eyebrow::before,
+.ing-eyebrow::after {
+  content: '';
+  display: block;
+  width: 24px;
+  height: 1px;
+  background-color: rgba(34, 197, 94, 0.60);
+  flex-shrink: 0;
+}
+
+.ing-eyebrow--start::after {
+  display: none;
+}
+
+.ing-eyebrow--gold {
+  color: var(--ing-gold-light);
+}
+
+.ing-eyebrow--gold::before,
+.ing-eyebrow--gold::after {
+  background-color: rgba(214, 168, 78, 0.60);
+}
+
+/* Línea luminosa superior sutil (2px) para paneles destacados y dock */
+.ing-top-beam {
+  position: relative;
+  overflow: hidden;
+}
+
+.ing-top-beam::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inline-size: 42%;
+  block-size: 2px;
+  background: linear-gradient(90deg, transparent, rgba(34, 197, 94, 0.9), rgba(134, 239, 172, 0.95), transparent);
+  opacity: 0.8;
+  pointer-events: none;
+  z-index: 2;
+  animation: ingBeamSlide 4.8s var(--ing-ease) infinite;
+}
+
+.ing-top-beam--gold::before {
+  background: linear-gradient(90deg, transparent, rgba(214, 168, 78, 0.9), rgba(241, 208, 138, 0.95), transparent);
+}
+
+/* Botón CTA Primario */
+.ing-btn-primary {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  padding: 0.875rem 1.5rem;
+  min-height: 48px;
+  border-radius: 12px;
+  border: 0;
+  background-color: var(--ing-emerald);
+  color: var(--ing-bg-deep);
+  font-family: var(--ing-font-sans);
+  font-weight: 800;
+  font-size: 0.875rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 10px 26px -6px rgba(34, 197, 94, 0.25);
+  transition:
+    background-color 180ms var(--ing-ease),
+    transform 180ms var(--ing-ease),
+    box-shadow 180ms var(--ing-ease);
+}
+
+.ing-btn-primary:hover:not(:disabled) {
+  background-color: var(--ing-emerald-hover);
+  box-shadow: 0 14px 30px -6px rgba(34, 197, 94, 0.34);
+}
+
+.ing-btn-primary:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.ing-btn-primary:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.ing-btn-primary .ing-btn-arrow {
+  transition: transform 200ms var(--ing-ease);
+  flex-shrink: 0;
+}
+
+.ing-btn-primary:hover:not(:disabled) .ing-btn-arrow {
+  transform: translateX(4px);
+}
+
+/* Destello diagonal sutil en CTA principal (~4.8s) */
+.ing-btn-sheen::after {
+  content: '';
+  position: absolute;
+  inset-block: -20%;
+  inset-inline-start: -45%;
+  inline-size: 38%;
+  background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  transform: translateX(-120%) skewX(-18deg);
+  pointer-events: none;
+  animation: ingSheen 4.8s var(--ing-ease) infinite;
+}
+
+/* Botón Secundario */
+.ing-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.625rem 1rem;
+  min-height: 44px;
+  border-radius: 12px;
+  background-color: var(--ing-elevated);
+  color: var(--ing-text-sub);
+  border: 1px solid var(--ing-border-2);
+  font-family: var(--ing-font-sans);
+  font-weight: 600;
+  font-size: 0.875rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 180ms var(--ing-ease),
+    color 180ms var(--ing-ease),
+    border-color 180ms var(--ing-ease);
+}
+
+.ing-btn-secondary:hover:not(:disabled) {
+  background-color: var(--ing-elevated-hover);
+  color: var(--ing-text-h);
+  border-color: #2E4159;
+}
+
+/* Badges técnicos / dorados / rose */
+.ing-badge-emerald {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.28rem 0.65rem;
+  border-radius: 6px;
+  background-color: rgba(34, 197, 94, 0.12);
+  border: 1px solid rgba(34, 197, 94, 0.32);
+  color: var(--ing-emerald-text);
+  font-family: var(--ing-font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.ing-badge-gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.28rem 0.65rem;
+  border-radius: 6px;
+  background-color: var(--ing-gold-bg);
+  border: 1px solid var(--ing-gold-border);
+  color: var(--ing-gold-light);
+  font-family: var(--ing-font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.ing-badge-rose {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.28rem 0.65rem;
+  border-radius: 6px;
+  background-color: var(--ing-rose-bg);
+  border: 1px solid var(--ing-rose-border);
+  color: var(--ing-rose-text);
+  font-family: var(--ing-font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.ing-badge-neutral {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.28rem 0.65rem;
+  border-radius: 6px;
+  background-color: var(--ing-elevated);
+  border: 1px solid var(--ing-border-2);
+  color: var(--ing-text-muted);
+  font-family: var(--ing-font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* Keyframes GPU (solo transform y opacity) */
+@keyframes ingFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ingSheen {
+  0%, 72% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(460%) skewX(-18deg);
+  }
+}
+
+@keyframes ingBeamSlide {
+  0% {
+    transform: translateX(-110%);
+  }
+  65%, 100% {
+    transform: translateX(260%);
+  }
+}
+
+@keyframes ingModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ing-top-beam::before,
+  .ing-btn-sheen::after {
+    animation: none !important;
+  }
+
+  .ing-btn-primary,
+  .ing-btn-primary .ing-btn-arrow,
+  .ing-btn-secondary {
+    transition: none !important;
+  }
+}
